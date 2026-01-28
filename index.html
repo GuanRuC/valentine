@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6f0;
+      padding-top: 80px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 40px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 10px;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #cccccc;
+    }
+
+    img {
+      max-width: 300px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="question">Will you be my Valentine? 💖</h1>
+
+  <div id="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    let noClicks = 0;
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const question = document.getElementById("question");
+    const result = document.getElementById("result");
+
+    yesBtn.onclick = showLove;
+    noBtn.onclick = handleNo;
+
+    function handleNo() {
+      noClicks++;
+
+      // Make Yes button bigger
+      let scale = 1 + noClicks * 0.3;
+      yesBtn.style.transform = `scale(${scale})`;
+
+      if (noClicks >= 6) {
+        noBtn.innerText = "Last chance 😳";
+        noBtn.onclick = showLove;
+      }
+    }
+
+    function showLove() {
+      question.innerText = "YAY!!! 💕🐱";
+      document.getElementById("buttons").style.display = "none";
+
+      result.innerHTML = `
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3p1NWx5N3U3Z2I0NjNnY3M1eHRwcm5oZGV6a3Z1b29uYmZ2dCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/JIX9t2j0ZTN9S/giphy.gif" alt="Cat Love">
+      `;
+    }
+  </script>
+
+</body>
+</html>
